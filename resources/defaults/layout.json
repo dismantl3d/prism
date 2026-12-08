@@ -1,0 +1,58 @@
+{
+  "dockSide": "right",
+  "dockWidth": 400,
+  "dockOpenOnStart": false,
+  "bookmarksBar": "always",
+  "devtools": {
+    "side": "bottom",
+    "size": 320
+  },
+  "home": {
+    "greeting": "What are we exploring today?",
+    "quickLinks": [
+      {
+        "title": "Google",
+        "url": "https://www.google.com"
+      },
+      {
+        "title": "YouTube",
+        "url": "https://www.youtube.com"
+      },
+      {
+        "title": "Wikipedia",
+        "url": "https://en.wikipedia.org"
+      },
+      {
+        "title": "GitHub",
+        "url": "https://github.com"
+      },
+      {
+        "title": "Claude",
+        "url": "https://claude.ai"
+      }
+    ],
+    "widgets": [
+      "clock"
+    ],
+    "board": [
+      {
+        "id": "clock-1",
+        "widget": "clock",
+        "w": 1,
+        "h": 2
+      },
+      {
+        "id": "learning-1",
+        "widget": "learning",
+        "w": 2,
+        "h": 2
+      },
+      {
+        "id": "notes-1",
+        "widget": "notes",
+        "w": 1,
+        "h": 2
+      }
+    ]
+  }
+}

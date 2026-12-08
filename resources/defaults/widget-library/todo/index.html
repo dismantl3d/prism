@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>To-do list</title>
+<style>
+:root{--text:#1f1f1f;--text-muted:#5f6368;--accent:#ad521c;--accent-text:#fff;--accent-soft:#fbefe8;--surface:#fff;--surface-2:#eef1f5;--border:#dadde3;--danger:#c0392b;--ok:#2f9e5b;--radius-small:6px;--font:'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{font:13px/1.45 var(--font);color:var(--text);background:transparent;padding:12px 14px;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.btn{border:1px solid var(--border);background:var(--surface);border-radius:999px;height:28px;padding:0 12px}.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+input,textarea,select{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-small);padding:5px 8px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+h3{margin:0 0 6px;font-size:13px;font-weight:600}.muted{color:var(--text-muted)}
+::selection{background:var(--accent-soft)}
+body{display:flex;flex-direction:column}form{display:flex;gap:6px;margin-bottom:8px}form input{flex:1;min-width:0}ul{list-style:none;margin:0;padding:0;overflow:auto;flex:1}li{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border)}li.done span{text-decoration:line-through;color:var(--text-muted)}li span{flex:1}li button{border:0;background:none;color:var(--text-muted);opacity:0}li:hover button{opacity:1}input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px}.foot{display:flex;justify-content:space-between;padding-top:6px;color:var(--text-muted);font-size:12px}.foot button{border:0;background:none;color:var(--accent)}
+</style>
+</head>
+<body>
+<form id="f"><input id="i" placeholder="Add a task" aria-label="New task"><button class="btn primary">Add</button></form><ul id="l"></ul><div class="foot"><span id="c"></span><button id="x">Clear done</button></div>
+<script>
+let DATA=null;const save=(d)=>{DATA=d;parent.postMessage({type:'prism-save',data:d},'*')};
+addEventListener('message',(e)=>{const d=e.data||{};if(d.type==='prism-theme'||d.type==='prism-init'){for(const [k,v] of Object.entries(d.tokens||{}))document.documentElement.style.setProperty('--'+k,v)}
+if(d.type==='prism-init'&&!window.__init){window.__init=1;DATA=d.data;typeof init==='function'&&init(d.data)}});
+setTimeout(()=>{if(!window.__init){window.__init=1;typeof init==='function'&&init(null)}},1500);
+let items=[];function draw(){l.innerHTML='';items.forEach((it,k)=>{const li=document.createElement('li');li.className=it.done?'done':'';const cb=document.createElement('input');cb.type='checkbox';cb.checked=it.done;cb.onchange=()=>{it.done=cb.checked;save({items});draw()};const s=document.createElement('span');s.textContent=it.text;const del=document.createElement('button');del.textContent='Remove';del.onclick=()=>{items.splice(k,1);save({items});draw()};li.append(cb,s,del);l.append(li)});c.textContent=items.filter(i=>!i.done).length+' left'}
+function init(d){items=(d&&d.items)||[];draw()}f.onsubmit=(e)=>{e.preventDefault();if(!i.value.trim())return;items.push({text:i.value.trim(),done:false});i.value='';save({items});draw()};x.onclick=()=>{items=items.filter(i=>!i.done);save({items});draw()}
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>World clock</title>
+<style>
+:root{--text:#1f1f1f;--text-muted:#5f6368;--accent:#ad521c;--accent-text:#fff;--accent-soft:#fbefe8;--surface:#fff;--surface-2:#eef1f5;--border:#dadde3;--danger:#c0392b;--ok:#2f9e5b;--radius-small:6px;--font:'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{font:13px/1.45 var(--font);color:var(--text);background:transparent;padding:12px 14px;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.btn{border:1px solid var(--border);background:var(--surface);border-radius:999px;height:28px;padding:0 12px}.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+input,textarea,select{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-small);padding:5px 8px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+h3{margin:0 0 6px;font-size:13px;font-weight:600}.muted{color:var(--text-muted)}
+::selection{background:var(--accent-soft)}
+body{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:center}.c{text-align:center}.c b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.c span{font-size:11.5px;color:var(--text-muted)}
+</style>
+</head>
+<body>
+<div id="w" style="display:contents"></div>
+<script>
+let DATA=null;const save=(d)=>{DATA=d;parent.postMessage({type:'prism-save',data:d},'*')};
+addEventListener('message',(e)=>{const d=e.data||{};if(d.type==='prism-theme'||d.type==='prism-init'){for(const [k,v] of Object.entries(d.tokens||{}))document.documentElement.style.setProperty('--'+k,v)}
+if(d.type==='prism-init'&&!window.__init){window.__init=1;DATA=d.data;typeof init==='function'&&init(d.data)}});
+setTimeout(()=>{if(!window.__init){window.__init=1;typeof init==='function'&&init(null)}},1500);
+const Z=[['New York','America/New_York'],['London','Europe/London'],['Delhi','Asia/Kolkata'],['Tokyo','Asia/Tokyo']];function draw(){w.innerHTML=Z.map(([c,z])=>'<div class="c"><b>'+new Date().toLocaleTimeString([],{timeZone:z,hour:'numeric',minute:'2-digit'})+'</b><span>'+c+'</span></div>').join('')}draw();setInterval(draw,20000)
+</script>
+</body>
+</html>

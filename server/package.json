@@ -1,0 +1,22 @@
+{
+  "name": "prism-server",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Prism Cloud: accounts, plans and (later) the AI gateway and billing",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/index.ts",
+    "dev": "PRISM_STORE=memory PRISM_DEV_AUTH=1 node --watch src/index.ts",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4"
+  }
+}

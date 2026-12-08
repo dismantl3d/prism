@@ -1,0 +1,32 @@
+{
+  "title": "Sunset",
+  "tokens": {
+    "danger": "#c0392b",
+    "ok": "#2f9e5b",
+    "warn": "#b45309",
+    "radius": "10px",
+    "radius-small": "6px",
+    "radius-large": "16px",
+    "font": "'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif",
+    "font-mono": "'Cascadia Code', Consolas, monospace",
+    "bg": "#fdfcfc",
+    "app-bg": "#fdfcfc",
+    "titlebar": "#653115",
+    "titlebar-symbol": "#ffffff",
+    "titlebar-text": "#f4eeeb",
+    "surface": "#ffffff",
+    "surface-2": "#f7f1ed",
+    "surface-3": "#ede0d9",
+    "text": "#251d18",
+    "text-muted": "#6d5d55",
+    "border": "#e4d9d2",
+    "accent": "#c14a0a",
+    "accent-text": "#ffffff",
+    "accent-soft": "#fcece3",
+    "wallpaper": "#fdfcfc",
+    "home-text": "#251d18",
+    "link": "#c24a0a",
+    "shadow": "0 8px 30px rgba(20, 20, 40, 0.10)",
+    "blur": "0px"
+  }
+}

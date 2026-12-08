@@ -1,0 +1,9 @@
+{
+  "id": "student-pack",
+  "author": "Prism",
+  "version": "1.0",
+  "icon": "learn",
+  "title": "Student Pack",
+  "description": "Workflows for studying: explain this page simply, and turn it into flashcards.",
+  "workflows": "workflows"
+}

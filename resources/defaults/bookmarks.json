@@ -1,0 +1,10 @@
+{
+  "bar": [
+    { "title": "Prism Store", "url": "prism://store" },
+    { "title": "Briefcase", "url": "prism://briefcase" },
+    { "title": "SmartBox", "url": "prism://smartbox" },
+    { "title": "Wikipedia", "url": "https://en.wikipedia.org" },
+    { "title": "YouTube", "url": "https://www.youtube.com" },
+    { "title": "GitHub", "url": "https://github.com" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "deep-dive",
+  "title": "Deep dive",
+  "description": "Reads the top 4 results on a topic and writes a sourced brief.",
+  "input": "topic",
+  "steps": [
+    { "id": "results", "type": "search", "query": "{{input}}", "limit": 4 },
+    { "id": "pages", "type": "forEach", "items": "results", "limit": 4, "steps": [
+      { "id": "page", "type": "open", "url": "{{item.url}}", "chars": 5000 }
+    ] },
+    { "id": "brief", "type": "claude", "prompt": "Write a clear brief on \"{{input}}\" from these pages. Lead with the answer, then key points, then a Sources list with URLs.\n\n{{pages}}" },
+    { "id": "doc", "type": "save", "as": "doc", "title": "{{input}}", "content": "{{brief}}" }
+  ]
+}

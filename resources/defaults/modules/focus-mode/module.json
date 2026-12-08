@@ -1,0 +1,9 @@
+{
+  "id": "focus-mode",
+  "author": "Prism",
+  "version": "1.0",
+  "icon": "eye",
+  "title": "Focus Mode",
+  "description": "Hides the bookmarks bar, New Tab shortcuts and tips for a quieter browser.",
+  "css": "style.css"
+}

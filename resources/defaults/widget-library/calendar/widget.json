@@ -1,0 +1,8 @@
+{
+  "title": "Calendar",
+  "description": "This month at a glance, with today marked.",
+  "size": {
+    "w": 1,
+    "h": 3
+  }
+}

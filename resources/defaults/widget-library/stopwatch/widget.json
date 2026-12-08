@@ -1,0 +1,8 @@
+{
+  "title": "Stopwatch",
+  "description": "Start, stop, lap.",
+  "size": {
+    "w": 1,
+    "h": 2
+  }
+}

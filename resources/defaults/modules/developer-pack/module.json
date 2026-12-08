@@ -1,0 +1,9 @@
+{
+  "id": "developer-pack",
+  "author": "Prism",
+  "version": "1.0",
+  "icon": "code",
+  "title": "Developer Pack",
+  "description": "Workflows for building websites: accessibility audit, SEO check and a performance review of the current page.",
+  "workflows": "workflows"
+}

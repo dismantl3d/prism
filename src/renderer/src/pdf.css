@@ -1,0 +1,188 @@
+/* Prism's PDF viewer (prism://pdf). Interface colors only from theme tokens; the swatches and
+   the marks drawn on the page are document colors. */
+.pdf {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--app-bg);
+  color: var(--text);
+}
+.pdf-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.pdf-name {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pdf-sep {
+  width: 1px;
+  height: 22px;
+  background: var(--border);
+  margin: 0 4px;
+}
+.pdf-tools {
+  display: flex;
+  gap: 2px;
+}
+.pdf-tool {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+  cursor: pointer;
+}
+.pdf-tool:hover {
+  background: var(--surface-2);
+}
+.pdf-tool.on {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.pdf-swatches {
+  display: flex;
+  gap: 4px;
+}
+.pdf-swatch {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--border);
+  cursor: pointer;
+}
+.pdf-swatch.on {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.pdf-bar select {
+  height: 30px;
+}
+.pdf-pages {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+  background: color-mix(in srgb, var(--surface-2) 70%, var(--app-bg));
+}
+.pdf-loading {
+  padding: 80px;
+}
+.pdf-page {
+  position: relative;
+  flex: none;
+  background: var(--surface);
+  box-shadow: var(--shadow), 0 0 0 1px var(--border);
+}
+.pdf-page canvas {
+  display: block;
+}
+.pdf-overlay {
+  position: absolute;
+  inset: 0;
+}
+.pdf.tool-text .pdf-overlay {
+  cursor: text;
+}
+.pdf.tool-draw .pdf-overlay,
+.pdf.tool-highlight .pdf-overlay,
+.pdf.tool-rect .pdf-overlay,
+.pdf.tool-ellipse .pdf-overlay,
+.pdf.tool-line .pdf-overlay,
+.pdf.tool-arrow .pdf-overlay {
+  cursor: crosshair;
+  touch-action: none;
+}
+.pdf-svg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.pdf.tool-select .pdf-ann {
+  pointer-events: visiblePainted;
+  cursor: move;
+}
+.pdf-ann.on {
+  filter: drop-shadow(0 0 2px var(--accent));
+}
+.pdf-text {
+  position: absolute;
+  white-space: pre;
+  line-height: 1.18;
+  font-family: Helvetica, Arial, sans-serif;
+  padding: 0;
+  margin: 0;
+  cursor: move;
+}
+.pdf-text.on {
+  outline: 1.5px dashed var(--accent);
+  outline-offset: 2px;
+}
+.pdf-text.editing {
+  resize: none;
+  overflow: hidden;
+  border: 1.5px solid var(--accent);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  box-shadow: none;
+  min-width: 40px;
+  cursor: text;
+}
+.pdf-field {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 3px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: #0d1a59;
+  font-family: Helvetica, Arial, sans-serif;
+  box-shadow: none;
+  min-height: 0;
+  height: auto;
+}
+.pdf-field:focus {
+  outline: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, #ffffff);
+}
+.pdf-field.blank {
+  border: 0;
+  border-bottom: 1px dashed color-mix(in srgb, var(--accent) 70%, transparent);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+.pdf-field.check {
+  padding: 0;
+  accent-color: var(--accent);
+}
+textarea.pdf-field {
+  resize: none;
+}
+.pdf-page-num {
+  position: absolute;
+  right: -34px;
+  bottom: 0;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.pdf-error {
+  max-width: 560px;
+}

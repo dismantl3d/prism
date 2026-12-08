@@ -1,0 +1,9 @@
+{
+  "id": "compact-tabs",
+  "author": "Prism",
+  "version": "1.0",
+  "icon": "tabs",
+  "title": "Compact Tabs",
+  "description": "Shorter tabs, a slimmer toolbar and tighter bookmarks, to give the page more room.",
+  "css": "style.css"
+}

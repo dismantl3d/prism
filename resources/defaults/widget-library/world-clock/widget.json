@@ -1,0 +1,8 @@
+{
+  "title": "World clock",
+  "description": "The time in four cities.",
+  "size": {
+    "w": 2,
+    "h": 1
+  }
+}

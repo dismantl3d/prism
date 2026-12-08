@@ -1,0 +1,18 @@
+{
+  "id": "search-shortcuts",
+  "author": "Prism",
+  "version": "1.0",
+  "icon": "search",
+  "title": "Search Shortcuts",
+  "description": "Type a keyword and a space in the address bar to search a site directly: yt, gh, wiki, maps, amazon, reddit, npm, mdn.",
+  "searchShortcuts": {
+    "yt": "https://www.youtube.com/results?search_query=%s",
+    "gh": "https://github.com/search?q=%s",
+    "wiki": "https://en.wikipedia.org/w/index.php?search=%s",
+    "maps": "https://www.google.com/maps/search/%s",
+    "amazon": "https://www.amazon.com/s?k=%s",
+    "reddit": "https://www.reddit.com/search/?q=%s",
+    "npm": "https://www.npmjs.com/search?q=%s",
+    "mdn": "https://developer.mozilla.org/en-US/search?q=%s"
+  }
+}

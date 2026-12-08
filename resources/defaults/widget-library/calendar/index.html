@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Calendar</title>
+<style>
+:root{--text:#1f1f1f;--text-muted:#5f6368;--accent:#ad521c;--accent-text:#fff;--accent-soft:#fbefe8;--surface:#fff;--surface-2:#eef1f5;--border:#dadde3;--danger:#c0392b;--ok:#2f9e5b;--radius-small:6px;--font:'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{font:13px/1.45 var(--font);color:var(--text);background:transparent;padding:12px 14px;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.btn{border:1px solid var(--border);background:var(--surface);border-radius:999px;height:28px;padding:0 12px}.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+input,textarea,select{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-small);padding:5px 8px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+h3{margin:0 0 6px;font-size:13px;font-weight:600}.muted{color:var(--text-muted)}
+::selection{background:var(--accent-soft)}
+.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.head button{border:0;background:none;width:26px;height:26px;border-radius:50%;color:var(--text-muted);display:grid;place-items:center}.head button:hover{background:var(--surface-2)}.g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-variant-numeric:tabular-nums}.g span{padding:4px 0;border-radius:50%;font-size:12.5px}.g .w{color:var(--text-muted);font-size:11px}.g .o{color:transparent}.g .today{background:var(--accent);color:var(--accent-text);font-weight:600}
+</style>
+</head>
+<body>
+<div class="head"><button id="pv" aria-label="Previous month"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h3 id="ti" style="margin:0"></h3><button id="nx" aria-label="Next month"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div><div class="g" id="g"></div>
+<script>
+let DATA=null;const save=(d)=>{DATA=d;parent.postMessage({type:'prism-save',data:d},'*')};
+addEventListener('message',(e)=>{const d=e.data||{};if(d.type==='prism-theme'||d.type==='prism-init'){for(const [k,v] of Object.entries(d.tokens||{}))document.documentElement.style.setProperty('--'+k,v)}
+if(d.type==='prism-init'&&!window.__init){window.__init=1;DATA=d.data;typeof init==='function'&&init(d.data)}});
+setTimeout(()=>{if(!window.__init){window.__init=1;typeof init==='function'&&init(null)}},1500);
+let off=0;function draw(){const n=new Date();const d=new Date(n.getFullYear(),n.getMonth()+off,1);ti.textContent=d.toLocaleDateString([],{month:'long',year:'numeric'});g.innerHTML='';['S','M','T','W','T','F','S'].forEach(w=>g.insertAdjacentHTML('beforeend','<span class="w">'+w+'</span>'));for(let i=0;i<d.getDay();i++)g.insertAdjacentHTML('beforeend','<span class="o">.</span>');const days=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();for(let k=1;k<=days;k++){const today=off===0&&k===n.getDate();g.insertAdjacentHTML('beforeend','<span class="'+(today?'today':'')+'">'+k+'</span>')}}pv.onclick=()=>{off--;draw()};nx.onclick=()=>{off++;draw()};draw()
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Focus timer</title>
+<style>
+:root{--text:#1f1f1f;--text-muted:#5f6368;--accent:#ad521c;--accent-text:#fff;--accent-soft:#fbefe8;--surface:#fff;--surface-2:#eef1f5;--border:#dadde3;--danger:#c0392b;--ok:#2f9e5b;--radius-small:6px;--font:'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{font:13px/1.45 var(--font);color:var(--text);background:transparent;padding:12px 14px;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.btn{border:1px solid var(--border);background:var(--surface);border-radius:999px;height:28px;padding:0 12px}.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+input,textarea,select{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-small);padding:5px 8px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+h3{margin:0 0 6px;font-size:13px;font-weight:600}.muted{color:var(--text-muted)}
+::selection{background:var(--accent-soft)}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.ring{position:relative;width:100px;height:100px}svg{transform:rotate(-90deg)}circle{fill:none;stroke-width:7}.bg{stroke:var(--surface-2)}.fg{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .5s}.time{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}.row{display:flex;gap:6px}.mode{font-size:12px;color:var(--text-muted)}
+</style>
+</head>
+<body>
+<div class="mode" id="m">Focus</div><div class="ring"><svg width="100" height="100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="p" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><div class="time" id="t">25:00</div></div><div class="row"><button class="btn primary" id="go">Start</button><button class="btn" id="r">Reset</button></div>
+<script>
+let DATA=null;const save=(d)=>{DATA=d;parent.postMessage({type:'prism-save',data:d},'*')};
+addEventListener('message',(e)=>{const d=e.data||{};if(d.type==='prism-theme'||d.type==='prism-init'){for(const [k,v] of Object.entries(d.tokens||{}))document.documentElement.style.setProperty('--'+k,v)}
+if(d.type==='prism-init'&&!window.__init){window.__init=1;DATA=d.data;typeof init==='function'&&init(d.data)}});
+setTimeout(()=>{if(!window.__init){window.__init=1;typeof init==='function'&&init(null)}},1500);
+const L={Focus:1500,Break:300};let mode='Focus',left=L.Focus,timer=null;function draw(){t.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');p.style.strokeDashoffset=276.5*(1-left/L[mode]);m.textContent=mode}
+go.onclick=()=>{if(timer){clearInterval(timer);timer=null;go.textContent='Start';return}go.textContent='Pause';timer=setInterval(()=>{left--;if(left<=0){mode=mode==='Focus'?'Break':'Focus';left=L[mode]}draw()},1000)};r.onclick=()=>{clearInterval(timer);timer=null;mode='Focus';left=L.Focus;go.textContent='Start';draw()};draw()
+</script>
+</body>
+</html>

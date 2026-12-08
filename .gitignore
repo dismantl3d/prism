@@ -1,0 +1,11 @@
+node_modules/
+out/
+dist/
+*.log
+.DS_Store
+server/node_modules/
+.env.*.local
+.env
+.env.production
+.env.development
+.claude/settings.local.json

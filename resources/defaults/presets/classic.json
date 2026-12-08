@@ -1,0 +1,32 @@
+{
+  "title": "Classic",
+  "tokens": {
+    "bg": "#ffffff",
+    "app-bg": "#ffffff",
+    "titlebar": "#dfe3ea",
+    "titlebar-symbol": "#1f1f1f",
+    "titlebar-text": "#1f1f1f",
+    "surface": "#ffffff",
+    "surface-2": "#eef1f5",
+    "surface-3": "#dde2e9",
+    "text": "#1f1f1f",
+    "text-muted": "#5f6368",
+    "border": "#dadde3",
+    "accent": "#ad521c",
+    "accent-text": "#ffffff",
+    "accent-soft": "#fbefe8",
+    "danger": "#c0392b",
+    "ok": "#2f9e5b",
+    "warn": "#b45309",
+    "radius": "10px",
+    "radius-small": "6px",
+    "font": "'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif",
+    "font-mono": "'Cascadia Code', Consolas, monospace",
+    "shadow": "0 8px 30px rgba(20, 20, 40, 0.10)",
+    "blur": "0px",
+    "wallpaper": "#ffffff",
+    "home-text": "#1f1f1f",
+    "link": "#1a4fb4",
+    "radius-large": "16px"
+  }
+}

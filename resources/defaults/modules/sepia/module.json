@@ -1,0 +1,26 @@
+{
+  "id": "sepia",
+  "author": "Prism",
+  "version": "1.0",
+  "icon": "book",
+  "title": "Sepia Reading",
+  "description": "Warm paper tones and a serif interface that are easy on the eyes for long reading.",
+  "tokens": {
+    "bg": "#f6efe3",
+    "app-bg": "#f6efe3",
+    "titlebar": "#e9dfcc",
+    "titlebar-symbol": "#3b3226",
+    "surface": "#fbf6ec",
+    "surface-2": "#efe6d5",
+    "surface-3": "#e3d7c1",
+    "text": "#3b3226",
+    "text-muted": "#7a6c58",
+    "border": "#e0d4bd",
+    "accent": "#9a5b2e",
+    "accent-soft": "#efdcc8",
+    "link": "#7a3f14",
+    "wallpaper": "#f6efe3",
+    "home-text": "#3b3226",
+    "font": "Georgia, 'Palatino Linotype', serif"
+  }
+}

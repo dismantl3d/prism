@@ -1,0 +1,32 @@
+{
+  "title": "Ember",
+  "tokens": {
+    "danger": "#ff7b7b",
+    "ok": "#5fd08f",
+    "warn": "#f5a524",
+    "radius": "10px",
+    "radius-small": "6px",
+    "radius-large": "16px",
+    "font": "'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif",
+    "font-mono": "'Cascadia Code', Consolas, monospace",
+    "bg": "#1b110e",
+    "app-bg": "#1b110e",
+    "titlebar": "#110a08",
+    "titlebar-symbol": "#ede9e9",
+    "titlebar-text": "#e4dedd",
+    "surface": "#261a17",
+    "surface-2": "#352522",
+    "surface-3": "#46332f",
+    "text": "#efeceb",
+    "text-muted": "#b1a3a0",
+    "border": "#3f2f2c",
+    "accent": "#f17458",
+    "accent-text": "#1b110e",
+    "accent-soft": "#c3402233",
+    "wallpaper": "#1b110e",
+    "home-text": "#efeceb",
+    "link": "#f1937e",
+    "shadow": "0 10px 40px rgba(0, 0, 0, 0.45)",
+    "blur": "0px"
+  }
+}

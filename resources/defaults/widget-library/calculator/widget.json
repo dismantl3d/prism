@@ -1,0 +1,8 @@
+{
+  "title": "Calculator",
+  "description": "Quick arithmetic, with keyboard support.",
+  "size": {
+    "w": 1,
+    "h": 3
+  }
+}

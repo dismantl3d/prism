@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/renderer/src/chrome.css"
+        ],
+        "createdAt": "2026-11-22T16:16:00.630Z",
+        "reason": "Claude: chrome.css:47 is the 1px divider between inactive browser tabs (Chrome convention), not an accent stripe; the critique's detector pass also judged it a false positive"
+      }
+    ]
+  }
+}

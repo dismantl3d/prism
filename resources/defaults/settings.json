@@ -1,0 +1,8 @@
+{
+  "model": "claude-haiku-5-5",
+  "externalMcp": {
+    "enabled": false,
+    "port": 47821,
+    "requireApproval": true
+  }
+}

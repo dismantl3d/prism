@@ -1,0 +1,8 @@
+{
+  "title": "Countdown",
+  "description": "Days left until a date you pick.",
+  "size": {
+    "w": 1,
+    "h": 2
+  }
+}

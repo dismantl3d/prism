@@ -1,0 +1,32 @@
+{
+  "title": "Graphite",
+  "tokens": {
+    "danger": "#ff7b7b",
+    "ok": "#5fd08f",
+    "warn": "#f5a524",
+    "radius": "10px",
+    "radius-small": "6px",
+    "radius-large": "16px",
+    "font": "'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif",
+    "font-mono": "'Cascadia Code', Consolas, monospace",
+    "bg": "#121417",
+    "app-bg": "#121417",
+    "titlebar": "#0b0c0e",
+    "titlebar-symbol": "#e9eaed",
+    "titlebar-text": "#dde0e4",
+    "surface": "#1a1e23",
+    "surface-2": "#262a31",
+    "surface-3": "#333943",
+    "text": "#ebedef",
+    "text-muted": "#a0a7b1",
+    "border": "#2e343d",
+    "accent": "#9aa4b2",
+    "accent-text": "#0e131b",
+    "accent-soft": "#63708233",
+    "wallpaper": "#121417",
+    "home-text": "#ebedef",
+    "link": "#aeb6c1",
+    "shadow": "0 10px 40px rgba(0, 0, 0, 0.45)",
+    "blur": "0px"
+  }
+}

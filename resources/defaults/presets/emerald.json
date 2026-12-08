@@ -1,0 +1,32 @@
+{
+  "title": "Emerald",
+  "tokens": {
+    "danger": "#ff7b7b",
+    "ok": "#5fd08f",
+    "warn": "#f5a524",
+    "radius": "10px",
+    "radius-small": "6px",
+    "radius-large": "16px",
+    "font": "'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif",
+    "font-mono": "'Cascadia Code', Consolas, monospace",
+    "bg": "#0e1b16",
+    "app-bg": "#0e1b16",
+    "titlebar": "#08110e",
+    "titlebar-symbol": "#e9edeb",
+    "titlebar-text": "#dde4e1",
+    "surface": "#172621",
+    "surface-2": "#22352e",
+    "surface-3": "#2f463e",
+    "text": "#ebefee",
+    "text-muted": "#a0b1ab",
+    "border": "#2c3f38",
+    "accent": "#60dcaf",
+    "accent-text": "#0e1b16",
+    "accent-soft": "#29bd8733",
+    "wallpaper": "#0e1b16",
+    "home-text": "#ebefee",
+    "link": "#8ae6c4",
+    "shadow": "0 10px 40px rgba(0, 0, 0, 0.45)",
+    "blur": "0px"
+  }
+}

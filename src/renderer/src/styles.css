@@ -1,0 +1,622 @@
+/* Every color, radius and font comes from theme tokens (presets + theme.json), set on :root by App.tsx. */
+:root {
+  --bg: #f3f3f6;
+  --app-bg: var(--bg);
+  --titlebar: #e9e9ee;
+  --surface: #ffffff;
+  --surface-2: #f1f1f5;
+  --surface-3: #e6e6ec;
+  --text: #1d1d24;
+  --text-muted: #6b6b78;
+  --border: #dedee6;
+  --accent: #ad521c;
+  --link: #1a4fb4;
+  --accent-text: #ffffff;
+  --accent-soft: #fbefe8;
+  --danger: #c0392b;
+  --ok: #2f9e5b;
+  --radius: 10px;
+  --radius-small: 6px;
+  --radius-large: 16px;
+  --font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Cascadia Code', Consolas, monospace;
+  --shadow: 0 8px 30px rgba(20, 20, 40, 0.12);
+  --blur: 0px;
+  --wallpaper: var(--bg);
+  --home-text: var(--text);
+  --dock-width: 400px;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  font: 14px/1.5 var(--font);
+  color: var(--text);
+  background: var(--app-bg);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+code,
+pre,
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--surface);
+}
+.muted {
+  color: var(--text-muted);
+}
+.small-text {
+  font-size: 12px;
+}
+.error {
+  color: var(--danger);
+}
+.spacer {
+  flex: 1;
+}
+.error-line {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 6px 0;
+}
+.error-line p {
+  margin: 0;
+}
+.boot {
+  height: 100vh;
+  background: var(--app-bg);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--app-bg);
+}
+
+/* Tab strip, toolbar, omnibar and body layout live in chrome.css. */
+
+/* ---------- Answer panel ---------- */
+.answer {
+  flex: none;
+  max-height: 45vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(var(--blur));
+}
+.answer header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 4px 16px;
+}
+.answer-badge {
+  color: var(--accent);
+  display: flex;
+}
+.answer-title {
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 60%;
+}
+.answer-body {
+  overflow: auto;
+  padding: 0 40px 14px 40px;
+}
+
+/* ---------- Buttons, chips, inputs ---------- */
+.ghost,
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.ghost:hover {
+  background: var(--surface-2);
+}
+.primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+.primary:hover {
+  filter: brightness(1.06);
+}
+.small {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+.link-button {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  text-decoration: underline;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.chip.button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.tool-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0;
+}
+input:not([type='checkbox']),
+select,
+textarea {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  padding: 6px 10px;
+}
+input:not([type='checkbox']):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+select {
+  appearance: none;
+  padding-right: 30px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+    linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+input[type='checkbox'] {
+  accent-color: var(--accent);
+  width: 15px;
+  height: 15px;
+  vertical-align: -2px;
+}
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--surface-3);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+  flex: none;
+}
+.spinner.small {
+  width: 14px;
+  height: 14px;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Markdown ---------- */
+.md {
+  line-height: 1.6;
+}
+.md p,
+.md ul,
+.md ol,
+.md pre,
+.md blockquote,
+.md .md-table {
+  margin: 0 0 10px;
+}
+.md h3,
+.md h4,
+.md h5,
+.md h6 {
+  margin: 14px 0 6px;
+}
+.md ul,
+.md ol {
+  padding-left: 22px;
+}
+.md code {
+  background: var(--surface-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.md pre {
+  background: var(--surface-2);
+  padding: 10px 12px;
+  border-radius: var(--radius-small);
+  overflow: auto;
+}
+.md pre code {
+  background: none;
+  padding: 0;
+}
+.md blockquote {
+  border-left: 3px solid var(--border);
+  padding-left: 12px;
+  color: var(--text-muted);
+}
+.md a {
+  color: var(--accent);
+}
+.md-table {
+  overflow-x: auto;
+}
+.md table {
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.md th,
+.md td {
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.md th {
+  background: var(--surface-2);
+}
+
+/* ---------- Approval modal ---------- */
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--app-bg) 70%, transparent);
+  z-index: 10;
+}
+.modal {
+  width: min(520px, calc(100% - 40px));
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 22px;
+}
+.modal h2 {
+  margin: 2px 0 8px;
+  font-size: 17px;
+  word-break: break-word;
+}
+.modal .details {
+  max-height: 180px;
+  overflow: auto;
+  background: var(--surface-2);
+  padding: 8px;
+  border-radius: var(--radius-small);
+  font-size: 12px;
+}
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* ---------- Settings & workflows pages ---------- */
+.page {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 28px 28px 60px;
+}
+.page h1 {
+  font-size: 26px;
+  margin: 0 0 16px;
+}
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.page-head h1 {
+  margin: 0;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  backdrop-filter: blur(var(--blur));
+}
+.card h2 {
+  font-size: 16px;
+  margin: 0 0 6px;
+}
+.card h3 {
+  font-size: 14px;
+  margin: 16px 0 2px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+.row > label:first-child:not(:has(input)) {
+  min-width: 80px;
+  color: var(--text-muted);
+}
+.row input:not([type='checkbox']) {
+  flex: 1;
+  min-width: 160px;
+}
+.row input.narrow {
+  flex: none;
+  width: 110px;
+  min-width: 0;
+}
+.pill {
+  font-size: 12px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+.pill.ok {
+  color: var(--ok);
+  border-color: var(--ok);
+}
+.pill.off {
+  color: var(--text-muted);
+}
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 8px 0 12px;
+}
+.preset {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  border: 2px solid transparent;
+  background: none;
+  padding: 4px;
+  border-radius: var(--radius);
+  font-size: 13px;
+}
+.preset.selected {
+  border-color: var(--accent);
+}
+.preset-swatch {
+  width: 120px;
+  height: 72px;
+  border-radius: 8px;
+  border: 1px solid;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 8px;
+}
+.copy-block {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 6px 0 10px;
+}
+.copy-block pre {
+  flex: 1;
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border-radius: var(--radius-small);
+  white-space: pre-wrap;
+  word-break: break-all;
+  font-size: 12px;
+}
+.shortcuts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 20px;
+  margin: 0;
+}
+.shortcuts div {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.shortcuts dd {
+  margin: 0;
+  color: var(--text-muted);
+}
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+}
+.workflow {
+  margin: 0;
+}
+.workflow-head {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.workflow-name {
+  color: var(--accent);
+  font-weight: 600;
+}
+.workflow p {
+  margin: 4px 0;
+}
+
+/* ---------- Connect Claude ---------- */
+.access-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin: 8px 0;
+}
+.access-option {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  background: var(--surface-2);
+}
+.access-option h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+.access-option p {
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+.row.tight {
+  margin: 0;
+  gap: 6px;
+}
+.row.tight input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Welcome tour ---------- */
+.welcome {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+  background: var(--wallpaper-image, none) center / cover no-repeat, var(--wallpaper);
+}
+.welcome-card {
+  width: min(680px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.6);
+  box-shadow: var(--shadow);
+  padding: 28px 32px 22px;
+  backdrop-filter: blur(var(--blur));
+}
+.welcome-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.welcome-card h1 {
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  margin: 18px 0 6px;
+}
+.welcome-body {
+  min-height: 260px;
+}
+.welcome-body .lead {
+  font-size: 16px;
+  margin: 0 0 14px;
+}
+.feature-list {
+  padding-left: 20px;
+  margin: 0 0 14px;
+}
+.feature-list li {
+  margin-bottom: 8px;
+}
+.examples {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+}
+.examples td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.examples td:first-child {
+  width: 50%;
+}
+.workflow-mini {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.workflow-mini div {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+.workflow-mini code {
+  color: var(--accent);
+  font-weight: 600;
+  min-width: 90px;
+}
+.welcome-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.dots {
+  display: flex;
+  gap: 6px;
+}
+.dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--surface-3);
+}
+.dots span.on {
+  background: var(--accent);
+  width: 20px;
+  border-radius: 4px;
+}

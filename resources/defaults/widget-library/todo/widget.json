@@ -1,0 +1,8 @@
+{
+  "title": "To-do list",
+  "description": "Tasks with checkboxes. Clear finished ones in one click.",
+  "size": {
+    "w": 1,
+    "h": 3
+  }
+}

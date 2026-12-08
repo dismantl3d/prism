@@ -1,0 +1,8 @@
+{
+  "title": "Weather",
+  "description": "Current weather and the next three days, from Open-Meteo.",
+  "size": {
+    "w": 2,
+    "h": 2
+  }
+}

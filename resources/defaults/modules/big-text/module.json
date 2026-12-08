@@ -1,0 +1,9 @@
+{
+  "id": "big-text",
+  "author": "Prism",
+  "version": "1.0",
+  "icon": "text",
+  "title": "Larger Text",
+  "description": "Bigger, easier-to-read text across Prism's own interface.",
+  "css": "style.css"
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Calculator</title>
+<style>
+:root{--text:#1f1f1f;--text-muted:#5f6368;--accent:#ad521c;--accent-text:#fff;--accent-soft:#fbefe8;--surface:#fff;--surface-2:#eef1f5;--border:#dadde3;--danger:#c0392b;--ok:#2f9e5b;--radius-small:6px;--font:'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{font:13px/1.45 var(--font);color:var(--text);background:transparent;padding:12px 14px;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.btn{border:1px solid var(--border);background:var(--surface);border-radius:999px;height:28px;padding:0 12px}.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+input,textarea,select{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-small);padding:5px 8px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+h3{margin:0 0 6px;font-size:13px;font-weight:600}.muted{color:var(--text-muted)}
+::selection{background:var(--accent-soft)}
+body{display:flex;flex-direction:column;gap:6px}.s{height:44px;display:flex;align-items:center;justify-content:flex-end;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;overflow:hidden;padding:0 6px;border-radius:var(--radius-small);background:var(--surface-2)}.k{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.k button{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius-small);font-size:15px}.k button:hover{background:var(--surface-2)}.k .op{color:var(--accent);font-weight:600}.k .eq{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+</style>
+</head>
+<body>
+<div class="s" id="s">0</div><div class="k" id="k"></div>
+<script>
+let DATA=null;const save=(d)=>{DATA=d;parent.postMessage({type:'prism-save',data:d},'*')};
+addEventListener('message',(e)=>{const d=e.data||{};if(d.type==='prism-theme'||d.type==='prism-init'){for(const [k,v] of Object.entries(d.tokens||{}))document.documentElement.style.setProperty('--'+k,v)}
+if(d.type==='prism-init'&&!window.__init){window.__init=1;DATA=d.data;typeof init==='function'&&init(d.data)}});
+setTimeout(()=>{if(!window.__init){window.__init=1;typeof init==='function'&&init(null)}},1500);
+let e='';const keys=['C','(',')','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','Del','='];keys.forEach(x=>{const b=document.createElement('button');b.textContent=x;if('÷×−+()'.includes(x))b.className='op';if(x==='=')b.className='eq';b.onclick=()=>press(x);k.append(b)});
+function calc(src){const t=src.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');if(!/^[\d+\-*/().\s]*$/.test(t))return 'Error';try{const v=Function('"use strict";return ('+t+')')();return Number.isFinite(v)?String(+v.toFixed(10)):'Error'}catch(err){return 'Error'}}
+function press(x){if(x==='C')e='';else if(x==='Del')e=e.slice(0,-1);else if(x==='=')e=calc(e);else e=(e==='Error'?'':e)+x;s.textContent=e||'0'}addEventListener('keydown',(ev)=>{const m={'*':'×','/':'÷','-':'−',Enter:'=',Backspace:'Del',Escape:'C'};const x=m[ev.key]||ev.key;if(keys.includes(x))press(x)})
+</script>
+</body>
+</html>

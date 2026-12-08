@@ -1,0 +1,16 @@
+{
+  "id": "chrome-blue",
+  "author": "Prism",
+  "version": "1.0",
+  "icon": "palette",
+  "title": "Chrome Blue",
+  "description": "Swaps the accent for Chrome's familiar blue: focus rings, buttons, links and the dock.",
+  "tokens": {
+    "accent": "#0b57d0",
+    "accent-soft": "#d3e3fd",
+    "accent-text": "#ffffff",
+    "link": "#1a0dab",
+    "titlebar": "#d3e3fd",
+    "surface-2": "#e9eef6"
+  }
+}

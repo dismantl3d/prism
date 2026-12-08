@@ -1,0 +1,12 @@
+{
+  "name": "morning-brief",
+  "title": "Morning brief",
+  "description": "Top news on your topics, summarized and sent to your phone each morning.",
+  "input": "topics",
+  "schedule": { "every": "day", "at": "08:00", "enabled": false, "input": "technology, world news" },
+  "steps": [
+    { "id": "news", "type": "search", "query": "{{input}} news today", "kind": "all", "limit": 8 },
+    { "id": "brief", "type": "claude", "prompt": "Summarize today's most important news on {{input}} in 5 short bullets, from these results:\n{{news}}" },
+    { "id": "send", "type": "notify", "title": "Morning brief", "body": "{{brief}}" }
+  ]
+}

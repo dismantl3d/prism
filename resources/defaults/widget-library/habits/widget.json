@@ -1,0 +1,8 @@
+{
+  "title": "Habit tracker",
+  "description": "Tick off three daily habits; see your week.",
+  "size": {
+    "w": 2,
+    "h": 2
+  }
+}

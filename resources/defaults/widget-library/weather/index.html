@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weather</title>
+<style>
+:root{--text:#1f1f1f;--text-muted:#5f6368;--accent:#ad521c;--accent-text:#fff;--accent-soft:#fbefe8;--surface:#fff;--surface-2:#eef1f5;--border:#dadde3;--danger:#c0392b;--ok:#2f9e5b;--radius-small:6px;--font:'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{font:13px/1.45 var(--font);color:var(--text);background:transparent;padding:12px 14px;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.btn{border:1px solid var(--border);background:var(--surface);border-radius:999px;height:28px;padding:0 12px}.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+input,textarea,select{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-small);padding:5px 8px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+h3{margin:0 0 6px;font-size:13px;font-weight:600}.muted{color:var(--text-muted)}
+::selection{background:var(--accent-soft)}
+body{display:flex;flex-direction:column;gap:8px}.now{display:flex;align-items:center;gap:14px}.temp{font-size:40px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.desc b{display:block;font-size:14px}.desc span{color:var(--text-muted)}.days{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.day{padding:6px 8px;border-radius:var(--radius-small);background:var(--surface-2);font-variant-numeric:tabular-nums}.day b{display:block;font-size:12px;color:var(--text-muted);font-weight:500}form{display:flex;gap:6px}form input{flex:1}#ch{border:0;background:none;color:var(--text-muted);font-size:12px;text-decoration:underline;align-self:flex-start;padding:0}
+</style>
+</head>
+<body>
+<div id="v"></div><form id="f"><input id="city" placeholder="Your city" aria-label="City"><button class="btn primary">Show</button></form>
+<script>
+let DATA=null;const save=(d)=>{DATA=d;parent.postMessage({type:'prism-save',data:d},'*')};
+addEventListener('message',(e)=>{const d=e.data||{};if(d.type==='prism-theme'||d.type==='prism-init'){for(const [k,v] of Object.entries(d.tokens||{}))document.documentElement.style.setProperty('--'+k,v)}
+if(d.type==='prism-init'&&!window.__init){window.__init=1;DATA=d.data;typeof init==='function'&&init(d.data)}});
+setTimeout(()=>{if(!window.__init){window.__init=1;typeof init==='function'&&init(null)}},1500);
+const W={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',48:'Fog',51:'Light drizzle',53:'Drizzle',55:'Drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',71:'Light snow',73:'Snow',75:'Heavy snow',80:'Showers',81:'Showers',82:'Heavy showers',95:'Thunderstorm',96:'Thunderstorm',99:'Thunderstorm'};let place=null;
+async function show(){if(!place){f.style.display='flex';v.innerHTML='';return}f.style.display='none';v.innerHTML='<span class="muted">Loading…</span>';try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+place.lat+'&longitude='+place.lon+'&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=4');const d=await r.json();const c=d.current;v.innerHTML='<div class="now"><div class="temp">'+Math.round(c.temperature_2m)+'°</div><div class="desc"><b>'+(W[c.weather_code]||'')+'</b><span>'+place.name+'</span></div></div><div class="days">'+[1,2,3].map(i=>'<div class="day"><b>'+new Date(d.daily.time[i]+'T12:00').toLocaleDateString([],{weekday:'short'})+'</b>'+Math.round(d.daily.temperature_2m_max[i])+'° / '+Math.round(d.daily.temperature_2m_min[i])+'° · '+(W[d.daily.weather_code[i]]||'')+'</div>').join('')+'</div><button id="ch">Change city</button>';document.getElementById('ch').onclick=()=>{place=null;show()}}catch(err){v.innerHTML='<span class="muted">Couldn’t load the weather. Check your connection.</span>'}}
+function init(d){place=d&&d.lat?d:null;show()}f.onsubmit=async(e)=>{e.preventDefault();const q=city.value.trim();if(!q)return;const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent(q));const g=await r.json();const h=g.results&&g.results[0];if(!h){city.value='';city.placeholder='City not found';return}place={name:h.name,lat:h.latitude,lon:h.longitude};save(place);show()}
+</script>
+</body>
+</html>

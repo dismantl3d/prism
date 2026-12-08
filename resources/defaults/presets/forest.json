@@ -1,0 +1,32 @@
+{
+  "title": "Forest",
+  "tokens": {
+    "danger": "#c0392b",
+    "ok": "#2f9e5b",
+    "warn": "#b45309",
+    "radius": "10px",
+    "radius-small": "6px",
+    "radius-large": "16px",
+    "font": "'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif",
+    "font-mono": "'Cascadia Code', Consolas, monospace",
+    "bg": "#fcfdfc",
+    "app-bg": "#fcfdfc",
+    "titlebar": "#215939",
+    "titlebar-symbol": "#ffffff",
+    "titlebar-text": "#ebf4ef",
+    "surface": "#ffffff",
+    "surface-2": "#edf7f1",
+    "surface-3": "#d9ede1",
+    "text": "#18251e",
+    "text-muted": "#556d5f",
+    "border": "#d2e4da",
+    "accent": "#2e7d4f",
+    "accent-text": "#ffffff",
+    "accent-soft": "#e9f7ef",
+    "wallpaper": "#fcfdfc",
+    "home-text": "#18251e",
+    "link": "#26874f",
+    "shadow": "0 8px 30px rgba(20, 20, 40, 0.10)",
+    "blur": "0px"
+  }
+}

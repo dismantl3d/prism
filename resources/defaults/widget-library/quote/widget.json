@@ -1,0 +1,8 @@
+{
+  "title": "Daily quote",
+  "description": "A new line to think about each day.",
+  "size": {
+    "w": 2,
+    "h": 1
+  }
+}

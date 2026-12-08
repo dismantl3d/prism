@@ -1,0 +1,32 @@
+{
+  "title": "Dark Glass",
+  "tokens": {
+    "bg": "#0e1018",
+    "app-bg": "radial-gradient(1200px 700px at 15% 0%, #262b63 0%, transparent 60%), radial-gradient(1000px 600px at 100% 100%, #4c2353 0%, transparent 55%), #0b0d14",
+    "titlebar": "#11131d",
+    "titlebar-symbol": "#e8e8f0",
+    "titlebar-text": "#ececf3",
+    "surface": "rgba(26, 29, 42, 0.72)",
+    "surface-2": "rgba(255, 255, 255, 0.07)",
+    "surface-3": "rgba(255, 255, 255, 0.13)",
+    "text": "#ececf3",
+    "text-muted": "#9a9cb2",
+    "border": "rgba(255, 255, 255, 0.09)",
+    "accent": "#8fa0ff",
+    "accent-text": "#0b0d14",
+    "accent-soft": "rgba(143, 160, 255, 0.16)",
+    "danger": "#ff7b7b",
+    "ok": "#5fd08f",
+    "warn": "#f5a524",
+    "radius": "14px",
+    "radius-small": "8px",
+    "font": "'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif",
+    "font-mono": "'Cascadia Code', Consolas, monospace",
+    "shadow": "0 10px 40px rgba(0, 0, 0, 0.45)",
+    "blur": "18px",
+    "wallpaper": "transparent",
+    "home-text": "#ececf3",
+    "link": "#a9b6ff",
+    "radius-large": "20px"
+  }
+}

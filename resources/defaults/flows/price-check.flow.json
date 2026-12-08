@@ -1,0 +1,10 @@
+{
+  "name": "price-check",
+  "title": "Price check",
+  "description": "Finds the best current prices for a product and puts them in a sheet.",
+  "input": "product",
+  "steps": [
+    { "id": "offers", "type": "search", "query": "{{input}}", "kind": "shopping", "limit": 12 },
+    { "id": "sheet", "type": "save", "as": "sheet", "title": "Prices: {{input}}", "content": "{{offers}}" }
+  ]
+}

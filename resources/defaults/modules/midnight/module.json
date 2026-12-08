@@ -1,0 +1,30 @@
+{
+  "id": "midnight",
+  "author": "Prism",
+  "version": "1.0",
+  "icon": "moon",
+  "title": "Midnight",
+  "description": "A calm, true-dark theme with soft contrast for late nights. Not glass, just dark.",
+  "tokens": {
+    "bg": "#121317",
+    "app-bg": "#121317",
+    "titlebar": "#1b1c21",
+    "titlebar-symbol": "#e3e3e8",
+    "surface": "#202127",
+    "surface-2": "#2a2b32",
+    "surface-3": "#34363e",
+    "text": "#e6e6eb",
+    "text-muted": "#9d9fab",
+    "border": "#33353d",
+    "accent": "#f0a36b",
+    "accent-text": "#1b1c21",
+    "accent-soft": "rgba(240,163,107,0.16)",
+    "link": "#9ec1ff",
+    "wallpaper": "#121317",
+    "home-text": "#e6e6eb",
+    "danger": "#ff8a80",
+    "ok": "#6fd39a",
+    "blur": "0px",
+    "shadow": "0 10px 40px rgba(0,0,0,0.5)"
+  }
+}

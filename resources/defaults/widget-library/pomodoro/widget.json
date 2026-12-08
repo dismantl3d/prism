@@ -1,0 +1,8 @@
+{
+  "title": "Focus timer",
+  "description": "A 25/5 Pomodoro timer with a progress ring.",
+  "size": {
+    "w": 1,
+    "h": 2
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Ocean",
+  "tokens": {
+    "danger": "#c0392b",
+    "ok": "#2f9e5b",
+    "warn": "#b45309",
+    "radius": "10px",
+    "radius-small": "6px",
+    "radius-large": "16px",
+    "font": "'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif",
+    "font-mono": "'Cascadia Code', Consolas, monospace",
+    "bg": "#fcfcfd",
+    "app-bg": "#fcfcfd",
+    "titlebar": "#153865",
+    "titlebar-symbol": "#ffffff",
+    "titlebar-text": "#ebeff4",
+    "surface": "#ffffff",
+    "surface-2": "#edf2f7",
+    "surface-3": "#d9e2ed",
+    "text": "#181e25",
+    "text-muted": "#555f6d",
+    "border": "#d2dae4",
+    "accent": "#176ee1",
+    "accent-text": "#ffffff",
+    "accent-soft": "#e3eefc",
+    "wallpaper": "#fcfcfd",
+    "home-text": "#181e25",
+    "link": "#0a5ac2",
+    "shadow": "0 8px 30px rgba(20, 20, 40, 0.10)",
+    "blur": "0px"
+  }
+}

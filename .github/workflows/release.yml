@@ -1,0 +1,128 @@
+# Builds, signs and publishes Prism when a version tag (v1.2.3) is pushed.
+#
+# Installers go to a Google Cloud Storage bucket served over https (PRISM_UPDATE_URL); the app's
+# updater reads latest.yml / latest-mac.yml from there. The .yml files are uploaded last, so nobody
+# is offered an update whose installer isn't there yet.
+#
+# Repository variables (Settings → Secrets and variables → Actions → Variables):
+#   PRISM_UPDATE_URL, PRISM_UPDATE_BUCKET (gs://…), MAIN_VITE_PRISM_API_URL,
+#   MAIN_VITE_PRISM_FIREBASE_API_KEY, MAIN_VITE_PRISM_FIREBASE_PROJECT_ID,
+#   MAIN_VITE_PRISM_GOOGLE_CLIENT_ID, GCP_WORKLOAD_IDENTITY_PROVIDER, GCP_RELEASE_SERVICE_ACCOUNT,
+#   AZURE_SIGN_ENDPOINT, AZURE_SIGN_ACCOUNT, AZURE_SIGN_PROFILE, AZURE_SIGN_PUBLISHER
+# Secrets:
+#   MAIN_VITE_PRISM_GOOGLE_CLIENT_SECRET (a desktop client's secret; not confidential, kept out of logs anyway)
+#   AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET
+#   MAC_CERTIFICATE_P12_BASE64, MAC_CERTIFICATE_PASSWORD, APPLE_API_KEY_P8, APPLE_API_KEY_ID, APPLE_API_ISSUER
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # Workload Identity Federation to Google Cloud (no stored GCP key)
+
+env:
+  PRISM_UPDATE_URL: ${{ vars.PRISM_UPDATE_URL }}
+  MAIN_VITE_PRISM_UPDATE_URL: ${{ vars.PRISM_UPDATE_URL }}
+  MAIN_VITE_PRISM_API_URL: ${{ vars.MAIN_VITE_PRISM_API_URL }}
+  MAIN_VITE_PRISM_FIREBASE_API_KEY: ${{ vars.MAIN_VITE_PRISM_FIREBASE_API_KEY }}
+  MAIN_VITE_PRISM_FIREBASE_PROJECT_ID: ${{ vars.MAIN_VITE_PRISM_FIREBASE_PROJECT_ID }}
+  MAIN_VITE_PRISM_GOOGLE_CLIENT_ID: ${{ vars.MAIN_VITE_PRISM_GOOGLE_CLIENT_ID }}
+  MAIN_VITE_PRISM_GOOGLE_CLIENT_SECRET: ${{ secrets.MAIN_VITE_PRISM_GOOGLE_CLIENT_SECRET }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm ci --prefix server && npm test --prefix server
+      - name: Tag matches package.json
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+
+  windows:
+    needs: check
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - name: Build and sign
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          AZURE_SIGN_ENDPOINT: ${{ vars.AZURE_SIGN_ENDPOINT }}
+          AZURE_SIGN_ACCOUNT: ${{ vars.AZURE_SIGN_ACCOUNT }}
+          AZURE_SIGN_PROFILE: ${{ vars.AZURE_SIGN_PROFILE }}
+          AZURE_SIGN_PUBLISHER: ${{ vars.AZURE_SIGN_PUBLISHER }}
+        run: npx electron-vite build && npx electron-builder --win --config electron-builder.config.cjs --publish never
+      - name: Signature is valid
+        shell: pwsh
+        run: |
+          $s = Get-AuthenticodeSignature (Get-ChildItem dist/Prism-*-win-x64.exe).FullName
+          if ($s.Status -ne 'Valid') { throw "Installer signature: $($s.Status)" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            dist/*.exe
+            dist/*.blockmap
+            dist/latest.yml
+
+  # macOS builds are off until Prism is tested on a Mac: set the variable MAC_RELEASE to true.
+  mac:
+    needs: check
+    if: vars.MAC_RELEASE == 'true'
+    runs-on: macos-latest # Apple Silicon
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - name: Build, sign and notarize
+        env:
+          CSC_LINK: ${{ secrets.MAC_CERTIFICATE_P12_BASE64 }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CERTIFICATE_PASSWORD }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+        run: |
+          echo "$APPLE_API_KEY_P8" > "$RUNNER_TEMP/apple.p8"
+          export APPLE_API_KEY="$RUNNER_TEMP/apple.p8"
+          npx electron-vite build && npx electron-builder --mac --config electron-builder.config.cjs --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: |
+            dist/*.dmg
+            dist/*.zip
+            dist/*.blockmap
+            dist/latest-mac.yml
+
+  publish:
+    needs: [windows, mac]
+    if: always() && needs.windows.result == 'success' && needs.mac.result != 'failure'
+    runs-on: ubuntu-latest
+    environment: release # add required reviewers on this environment to approve each release
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_RELEASE_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Upload installers, then the update manifests
+        run: |
+          shopt -s nullglob
+          gcloud storage cp dist/*.exe dist/*.dmg dist/*.zip dist/*.blockmap "${{ vars.PRISM_UPDATE_BUCKET }}/"
+          gcloud storage cp --cache-control="no-cache, max-age=0" dist/latest*.yml "${{ vars.PRISM_UPDATE_BUCKET }}/"

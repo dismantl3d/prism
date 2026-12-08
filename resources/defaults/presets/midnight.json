@@ -1,0 +1,32 @@
+{
+  "title": "Midnight",
+  "tokens": {
+    "danger": "#ff7b7b",
+    "ok": "#5fd08f",
+    "warn": "#f5a524",
+    "radius": "10px",
+    "radius-small": "6px",
+    "radius-large": "16px",
+    "font": "'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif",
+    "font-mono": "'Cascadia Code', Consolas, monospace",
+    "bg": "#0e111b",
+    "app-bg": "#0e111b",
+    "titlebar": "#080a11",
+    "titlebar-symbol": "#e9e9ed",
+    "titlebar-text": "#dddee4",
+    "surface": "#171a26",
+    "surface-2": "#222635",
+    "surface-3": "#2f3446",
+    "text": "#ebecef",
+    "text-muted": "#a0a3b1",
+    "border": "#2c303f",
+    "accent": "#6481f2",
+    "accent-text": "#ffffff",
+    "accent-soft": "#2243c333",
+    "wallpaper": "#0e111b",
+    "home-text": "#ebecef",
+    "link": "#7e96f1",
+    "shadow": "0 10px 40px rgba(0, 0, 0, 0.45)",
+    "blur": "0px"
+  }
+}

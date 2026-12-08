@@ -1,0 +1,32 @@
+{
+  "title": "Lavender",
+  "tokens": {
+    "danger": "#c0392b",
+    "ok": "#2f9e5b",
+    "warn": "#b45309",
+    "radius": "10px",
+    "radius-small": "6px",
+    "radius-large": "16px",
+    "font": "'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif",
+    "font-mono": "'Cascadia Code', Consolas, monospace",
+    "bg": "#fcfcfd",
+    "app-bg": "#fcfcfd",
+    "titlebar": "#35215a",
+    "titlebar-symbol": "#ffffff",
+    "titlebar-text": "#eeebf4",
+    "surface": "#ffffff",
+    "surface-2": "#f1edf7",
+    "surface-3": "#e0d9ed",
+    "text": "#1d1825",
+    "text-muted": "#5e556d",
+    "border": "#d9d2e4",
+    "accent": "#7e57c2",
+    "accent-text": "#ffffff",
+    "accent-soft": "#eee9f7",
+    "wallpaper": "#fcfcfd",
+    "home-text": "#1d1825",
+    "link": "#562ca0",
+    "shadow": "0 8px 30px rgba(20, 20, 40, 0.10)",
+    "blur": "0px"
+  }
+}
